@@ -10,21 +10,30 @@
 
         <link rel="canonical" href="{{ $page->getUrl() }}">
 
+        @php
+            $ogImage = $page->cover_image
+                ? $page->baseUrl . $page->cover_image
+                : $page->baseUrl . '/assets/images/me.jpg';
+            $ogImageAlt = $page->cover_image
+                ? $page->title
+                : 'Eduar Bastidas - Senior Full-Stack Engineer';
+        @endphp
+
         <meta property="og:title" content="{{ $page->title ? $page->title . ' | ' : '' }}{{ $page->siteName }}" />
         <meta property="og:type" content="{{ $page->type ?? 'website' }}" />
         <meta property="og:url" content="{{ $page->getUrl() }}" />
         <meta property="og:description" content="{{ $page->description ?? $page->siteDescription }}" />
         <meta property="og:site_name" content="{{ $page->siteName }}" />
         <meta property="og:locale" content="en_US" />
-        <meta property="og:image" content="{{ $page->baseUrl }}/assets/images/me.jpg" />
-        <meta property="og:image:alt" content="Eduar Bastidas — Full-stack Laravel developer" />
+        <meta property="og:image" content="{{ $ogImage }}" />
+        <meta property="og:image:alt" content="{{ $ogImageAlt }}" />
 
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:site" content="@mreduar">
         <meta name="twitter:creator" content="@mreduar">
         <meta name="twitter:title" content="{{ $page->title ? $page->title . ' | ' : '' }}{{ $page->siteName }}">
         <meta name="twitter:description" content="{{ $page->description ?? $page->siteDescription }}">
-        <meta name="twitter:image" content="{{ $page->baseUrl }}/assets/images/me.jpg">
+        <meta name="twitter:image" content="{{ $ogImage }}">
 
         <script type="application/ld+json">
         {
@@ -33,7 +42,7 @@
             "name": "Eduar Bastidas",
             "url": "{{ $page->baseUrl }}",
             "image": "{{ $page->baseUrl }}/assets/images/me.jpg",
-            "jobTitle": "Software Development Engineer",
+            "jobTitle": "Senior Full-Stack Engineer",
             "worksFor": {
                 "@type": "Organization",
                 "name": "ManyRequests",
@@ -47,6 +56,8 @@
             ]
         }
         </script>
+
+        @stack('head')
 
         <title>{{ $page->title ?  $page->title . ' | ' : '' }}{{ $page->title ? $page->siteName : $page->fullSiteName }}</title>
 
@@ -82,7 +93,7 @@
                     <a href="/" title="{{ $page->siteName }} home" class="inline-flex items-center">
                         <img class="h-7 md:h-8 mr-3" src="/assets/img/logo.png" alt="{{ $page->siteName }} logo" />
 
-                        <span class="text-lg md:text-2xl  font-semibold hover:text-indigo-600 my-0">{{ $page->siteName }}
+                        <span class="text-lg md:text-2xl font-semibold hover:text-indigo-400 my-0">{{ $page->siteName }}
                         </span>
                     </a>
                 </div>
@@ -117,13 +128,13 @@
                 </li>
 
                 <li class="md:mr-2">
-                    Built with <a href="http://jigsaw.tighten.co" title="Jigsaw by Tighten">Jigsaw</a>
+                    Built with <a href="https://jigsaw.tighten.com" title="Jigsaw by Tighten">Jigsaw</a>
                     and <a href="https://tailwindcss.com" title="Tailwind CSS, a utility-first CSS framework">Tailwind
                         CSS</a>.
                 </li>
 
                 <li>
-                    Code highlighting provided by <a href="https://torchlight.dev/" title="Jigsaw by Tighten">Torchlight</a>
+                    Code highlighting provided by <a href="https://torchlight.dev/" title="Torchlight syntax highlighting">Torchlight</a>
                 </li>
             </ul>
         </footer>

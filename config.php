@@ -6,8 +6,8 @@ return [
     'baseUrl' => '',
     'production' => false,
     'siteName' => 'Eduar Bastidas',
-    'fullSiteName' => 'Eduar Bastidas | Full-stack PHP developer.',
-    'siteDescription' => 'Full-stack Laravel developer with 7+ years building SaaS, APIs and web apps with PHP, Vue.js, Inertia.js and Tailwind CSS.',
+    'fullSiteName' => 'Eduar Bastidas | Senior Full-Stack Engineer',
+    'siteDescription' => 'Senior Full-Stack Engineer with 7+ years building multi-tenant B2B SaaS products, billing systems, and public APIs with Laravel, Vue.js, and Inertia.js.',
     'siteAuthor' => 'Eduar Bastidas',
 
     // collections

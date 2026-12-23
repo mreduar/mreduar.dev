@@ -1,6 +1,6 @@
 ---
 title: Contact
-description: Get in touch with us
+description: Get in touch with Eduar Bastidas.
 ---
 @extends('_layouts.main')
 
