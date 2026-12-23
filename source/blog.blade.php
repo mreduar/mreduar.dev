@@ -10,23 +10,23 @@ pagination:
 @section('body')
     <h1>Blog</h1>
 
-    <hr class="border-b my-6">
+    <hr class="border-b border-gray-700/60 my-6">
 
     @foreach ($pagination->items as $post)
         @include('_components.post-preview-inline')
 
         @if ($post != $pagination->items->last())
-            <hr class="border-b my-6">
+            <hr class="border-b border-gray-700/60 my-6">
         @endif
     @endforeach
 
     @if ($pagination->pages->count() > 1)
-        <nav class="flex text-base my-8">
+        <nav class="flex flex-wrap gap-2 text-base my-8" aria-label="Pagination">
             @if ($previous = $pagination->previous)
                 <a
                     href="{{ $previous }}"
                     title="Previous Page"
-                    class="bg-gray-200 hover:bg-gray-400 rounded mr-3 px-5 py-3"
+                    class="bg-pre hover:bg-indigo-900/70 border border-gray-700 text-gray-200 hover:text-white rounded px-5 py-3 transition-colors"
                 >&LeftArrow;</a>
             @endif
 
@@ -34,7 +34,8 @@ pagination:
                 <a
                     href="{{ $path }}"
                     title="Go to Page {{ $pageNumber }}"
-                    class="bg-gray-200 hover:bg-gray-400 rounded mr-3 px-5 py-3 {{ $pagination->currentPage == $pageNumber ? 'text-indigo-600' : 'text-indigo-700' }}"
+                    @if ($pagination->currentPage == $pageNumber) aria-current="page" @endif
+                    class="rounded px-5 py-3 border transition-colors {{ $pagination->currentPage == $pageNumber ? 'bg-indigo-900 border-indigo-500 text-white hover:text-white' : 'bg-pre hover:bg-indigo-900/70 border-gray-700 text-gray-200 hover:text-white' }}"
                 >{{ $pageNumber }}</a>
             @endforeach
 
@@ -42,7 +43,7 @@ pagination:
                 <a
                     href="{{ $next }}"
                     title="Next Page"
-                    class="bg-gray-200 hover:bg-gray-400 rounded mr-3 px-5 py-3"
+                    class="bg-pre hover:bg-indigo-900/70 border border-gray-700 text-gray-200 hover:text-white rounded px-5 py-3 transition-colors"
                 >&RightArrow;</a>
             @endif
         </nav>

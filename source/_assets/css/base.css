@@ -5,8 +5,8 @@ body {
 a {
     @apply font-semibold;
     @apply no-underline;
-    @apply text-indigo-500;
-    @apply hover:text-indigo-700;
+    @apply text-indigo-400;
+    @apply hover:text-indigo-300;
 }
 
 blockquote {
@@ -113,7 +113,7 @@ h6 {
 hr {
     @apply my-12;
     @apply border-b;
-    @apply border-blue-200;
+    @apply border-gray-700/60;
     @apply rounded-full;
 }
 

@@ -56,6 +56,7 @@ module.exports = {
         },
         backgroundColor: (theme) => ({
             ...theme("colors"),
+            blacked: "#14181d",
             darker: "#222831",
             "blue-mr": "#1c7ad8",
             pre: "#292D3E",

@@ -68,11 +68,11 @@
             x-transition:leave-end="opacity-0"
             class="absolute left-0 right-0 md:inset-auto w-full lg:w-3/4 text-left mb-4 md:mt-10"
         >
-            <div class="flex flex-col border border-b-0 border-t-0 border-blue-400 rounded-b-lg shadow-search mx-4 md:mx-0">
+            <div class="flex flex-col border border-t-0 border-gray-700 rounded-b-lg shadow-search mx-4 md:mx-0 overflow-hidden">
                 <template x-for="(result, index) in results">
                     <a
-                        class="bg-darker hover:bg-blue-100 border-b border-blue-400 text-xl cursor-pointer p-4"
-                        :class="{ 'rounded-b-lg': (index === results.length - 1) }"
+                        class="bg-darker hover:bg-pre border-b border-gray-700/60 text-xl cursor-pointer p-4"
+                        :class="{ 'rounded-b-lg border-b-0': (index === results.length - 1) }"
                         :href="result.item.link"
                         :title="result.item.title"
                         :key="result.link"
@@ -80,14 +80,14 @@
                     >
                         <span x-html="result.item.title"></span>
 
-                        <span class="block font-normal text-gray-700 text-sm my-1" x-html="result.item.snippet"></span>
+                        <span class="block font-normal text-gray-400 text-sm my-1" x-html="result.item.snippet"></span>
                     </a>
                 </template>
                 <div
                     x-show="! results.length"
-                    class="bg-white w-full hover:bg-blue-100 border-b border-blue-400 rounded-b-lg shadow cursor-pointer p-4"
+                    class="bg-darker text-gray-300 w-full border-b border-gray-700/60 rounded-b-lg shadow cursor-pointer p-4"
                 >
-                    <p class="my-0">No results for <strong x-html="query"></strong></p>
+                    <p class="my-0">No results for <strong class="text-white" x-html="query"></strong></p>
                 </div>
             </div>
         </div>
