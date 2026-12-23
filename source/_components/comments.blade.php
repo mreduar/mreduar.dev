@@ -11,5 +11,5 @@
         async>
 </script>
 <noscript>
-    Please enable JavaScript to view the comments.</a>
+    Please enable JavaScript to view the comments.
 </noscript>
